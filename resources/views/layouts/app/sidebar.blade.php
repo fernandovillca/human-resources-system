@@ -57,11 +57,16 @@
                 </flux:sidebar.item>
             </flux:sidebar.group>
 
-            <flux:sidebar.group :heading="__('Compañías')" class="grid">
+            <flux:sidebar.group :heading="__('Menú')" class="grid">
 
                 <flux:sidebar.item icon="building-office" :href="route('companies.index')"
                     :current="request()->routeIs('companies.*')" wire:navigate>
-                    {{ __('Lista de Compañías') }}
+                    {{ __('Compañías') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item icon="building-office-2" :href="route('departments.index')"
+                    :current="request()->routeIs('departments.*')" wire:navigate>
+                    {{ __('Departamentos') }}
                 </flux:sidebar.item>
 
             </flux:sidebar.group>
