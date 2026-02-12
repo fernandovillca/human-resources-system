@@ -15,7 +15,8 @@
                 icon="magnifying-glass" />
         </div>
 
-        <flux:button variant="primary" icon="plus" class="cursor-pointer" wire:navigate>
+        <flux:button variant="primary" icon="plus" class="cursor-pointer" :href="route('departments.create')"
+            wire:navigate>
             Nuevo Departamento
         </flux:button>
     </div>

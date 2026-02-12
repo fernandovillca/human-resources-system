@@ -22,6 +22,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::prefix('departamentos')->name('departments.')->group(function () {
             Route::get('/', Admin\Departments\Index::class)->name('index');
+            Route::get('/crear', Admin\Departments\Create::class)->name('create');
         });
     });
 });
