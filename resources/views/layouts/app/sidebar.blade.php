@@ -69,6 +69,11 @@
                     {{ __('Departamentos') }}
                 </flux:sidebar.item>
 
+                <flux:sidebar.item icon="users" :href="route('designations.index')"
+                    :current="request()->routeIs('designations.*')" wire:navigate>
+                    {{ __('Designaciones') }}
+                </flux:sidebar.item>
+
             </flux:sidebar.group>
         </flux:sidebar.nav>
 
