@@ -17,6 +17,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/crear', Admin\Companies\Create::class)->name('create');
         Route::get('/{id}/editar', Admin\Companies\Edit::class)->name('edit');
     });
+
+    Route::middleware('company.context')->group(function () {
+
+        Route::prefix('departamentos')->name('departments.')->group(function () {
+            Route::get('/', Admin\Departments\Index::class)->name('index');
+            Route::get('/crear', Admin\Departments\Create::class)->name('create');
+            Route::get('/{id}/editar', Admin\Departments\Edit::class)->name('edit');
+        });
+    });
 });
 
 require __DIR__ . '/settings.php';
