@@ -19,6 +19,20 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function confirmDelete($id)
+    {
+        $this->dispatch('confirm-delete', id: $id);
+    }
+
+    public function delete($id)
+    {
+        $department = Department::findOrFail($id);
+        $department->delete();
+
+        $this->dispatch('confirm-delete', id: $id);
+        $this->dispatch('success-delete', "Departamento '{$department->name}' eliminado correctamente");
+    }
+
     public function render()
     {
         $departments = Department::inCompany()

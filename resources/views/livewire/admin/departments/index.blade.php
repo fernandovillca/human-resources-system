@@ -63,7 +63,8 @@
                                                 class="cursor-pointer"
                                                 :href="route('departments.edit', $department->id)" wire:navigate />
                                             <flux:button variant="danger" icon="trash" size="sm"
-                                                class="cursor-pointer" />
+                                                class="cursor-pointer"
+                                                wire:click="confirmDelete({{ $department->id }})" />
                                         </div>
                                     </td>
                                 </tr>
@@ -91,3 +92,25 @@
         </div>
     </div>
 </div>
+
+@script
+    <script>
+        $wire.on('confirm-delete', (event) => {
+            showAlert({
+                title: '¿Eliminar departamento?',
+                text: 'Esta acción no se puede deshacer',
+                icon: 'warning',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $wire.delete(event.id);
+                }
+            });
+        });
+
+        $wire.on('success-delete', (message) => {
+            showToast(message);
+        });
+    </script>
+@endscript
